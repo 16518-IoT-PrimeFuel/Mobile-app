@@ -15,6 +15,7 @@ import '../features/orders/presentation/order_pages.dart';
 import '../features/dispatches/presentation/dispatch_pages.dart';
 import '../features/reports/presentation/reports_page.dart';
 import '../features/gaps/presentation/missing_pages.dart';
+import '../features/operator/presentation/operator_routes.dart';
 import '../features/public/domain/public_content.dart';
 import '../features/public/presentation/public_pages.dart';
 
@@ -41,10 +42,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               location.startsWith('/provider') ||
               location.startsWith('/support') ||
               location.startsWith('/notifications') ||
-              location.startsWith('/customers')))
+              location.startsWith('/customers') ||
+              location.startsWith('/operator')))
         return '/login';
       if (authenticated && isAuthRoute) return '/home';
-      return roleGuardRedirect(auth.session, location);
+      return roleGuardRedirect(
+        auth.session,
+        location,
+        previewRole: state.uri.queryParameters['role'],
+      );
     },
     routes: [
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
@@ -83,6 +89,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
         ),
       ),
+      operatorShellRoute(),
       GoRoute(
         path: '/home/provider',
         builder: (context, state) =>
