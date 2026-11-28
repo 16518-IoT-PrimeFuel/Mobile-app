@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 abstract final class FullTankColors {
   static const primary = Color(0xFF1E3A8A);
   static const accent = Color(0xFFF59E0B);
+
+  /// README `primary` (#FF9800): the one action that moves a flow forward.
+  static const cta = Color(0xFFFF9800);
   static const background = Color(0xFFF4F6F9);
   static const surface = Colors.white;
   static const text = Color(0xFF1F2937);
