@@ -116,12 +116,21 @@ class FullTankApi {
   Future<dynamic> dispatchDelivery(int id) =>
       client.post('/deliveries/$id/start');
   Future<dynamic> startDelivery(int id) => client.post('/deliveries/$id/start');
-  Future<dynamic> completeDelivery(int id, {double? deliveredVolume}) =>
-      deliveredVolume == null
+  Future<dynamic> arriveDelivery(int id) =>
+      client.post('/deliveries/$id/arrive');
+  Future<dynamic> completeDelivery(
+    int id, {
+    double? deliveredVolume,
+    String? receiverName,
+  }) => deliveredVolume == null
       ? Future.error(ArgumentError('deliveredVolume is required'))
       : client.post('/deliveries/$id/complete', {
           'deliveredVolume': deliveredVolume,
+          if (receiverName != null) 'receiverName': receiverName,
         });
+  Future<dynamic> operatorDeliveries() => client.get('/operator/deliveries');
+  Future<dynamic> operatorDelivery(int id) =>
+      client.get('/operator/deliveries/$id');
   Future<dynamic> deliveryForOrder(int orderId) => Future.error(
     UnsupportedError('Delivery lookup by order is not supported'),
   );
